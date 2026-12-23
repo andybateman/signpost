@@ -8,7 +8,9 @@ name: Update Entelar Group Jobs
 
 on:
   schedule:
-    - cron: '20 */3 * * *'
+    # Twice a day on weekdays: 07:20 and 12:20 NZDT (06:20 and 11:20 NZST).
+    # Cron runs in UTC, so these fire Sunday to Thursday UTC.
+    - cron: '20 18,23 * * 0-4'
   workflow_dispatch:
 
 jobs:
